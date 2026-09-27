@@ -1,0 +1,23 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getContent, projectTitle, type Language } from "../lib/i18n";
+interface Props { projects: CollectionEntry<"projects">[]; language: Language; }
+const { projects, language } = Astro.props;
+const copy = getContent(language).projects;
+---
+<div class="grid gap-5 md:grid-cols-2">
+  {projects.map((project) => (
+    <article class="surface-card-hover flex min-w-0 flex-col gap-4 p-5 sm:p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+        <span class={project.data.status === "active" ? "chip-status-active" : "chip-status-past"}>{project.data.status === "active" ? copy.active : copy.past}</span>
+        <time class="font-mono text-ink-500 dark:text-paper-400">{project.data.status === "active" ? copy.currentPeriod : project.data.period}</time>
+      </div>
+      <h3 class="entry-title text-2xl"><a class="text-inherit no-underline" href={`/${language}/projects/${project.id}/`}>{projectTitle(project.id, project.data.title, language)}</a></h3>
+      <p class="text-sm leading-7 text-ink-600 dark:text-paper-300">{copy.placeholder}</p>
+      <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-paper-300/80 pt-4 dark:border-ink-700">
+        {project.data.links[0] && <a class="action-link text-sm" href={project.data.links[0].href} target="_blank" rel="noopener noreferrer">{copy.paperLink}<span class="i-mdi:open-in-new" aria-hidden="true"></span></a>}
+        <a class="action-link text-sm" href={`/${language}/projects/${project.id}/`}>{copy.details}<span class="i-mdi:arrow-right" aria-hidden="true"></span></a>
+      </div>
+    </article>
+  ))}
+</div>

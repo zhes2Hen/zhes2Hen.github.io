@@ -95,16 +95,26 @@ describe("parseBibtex", () => {
 		expect(entry.category).toBe("Other");
 	});
 
-	test("selects only publications for the home page", () => {
+	test("includes preprints on the home page without including unfinished or uncategorized work", () => {
 		const entries = parseBibtex(`
       @misc{working, title = {Working}, year = {2026}, public = {wp}}
       @misc{published, title = {Published}, year = {2025}, public = {yes}}
       @misc{other, title = {Other}, year = {2024}}
+      @misc{unfinished, title = {Unfinished}, year = {2027}, public = {wip}}
     `);
 
 		expect(getFeaturedPapers(3, entries).map((entry) => entry.id)).toEqual([
+			"working",
 			"published",
 		]);
+		expect(getFeaturedPapers(1, entries).map((entry) => entry.id)).toEqual(["working"]);
+		expect(entries.find((entry) => entry.id === "working")?.category).toBe("Working Paper");
+	});
+
+	test("keeps the paper record and full-text PDF as separate links", () => {
+		const [paper] = parseBibtex('@misc{links,title={Paper},url={https://arxiv.org/abs/2608.24814},pdf={https://arxiv.org/pdf/2608.24814}}');
+		expect(paper.url).toBe("https://arxiv.org/abs/2608.24814");
+		expect(paper.pdf).toBe("https://arxiv.org/pdf/2608.24814");
 	});
 
 	test("formats copy-ready citations in the supported styles", () => {
@@ -131,9 +141,9 @@ describe("parseBibtex", () => {
 		expect(citations.bibtex).toContain("@inproceedings{smith2025citations,");
 	});
 
-	test("keeps every demo publication aligned with the fictional profile", () => {
+	test("includes the profile owner among each paper's coauthors", () => {
 		for (const paper of getAllPapers()) {
-			expect(paper.authors).toEqual([siteConfig.author]);
+			expect(paper.authors).toContain(siteConfig.author);
 		}
 	});
 });

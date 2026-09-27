@@ -1,0 +1,93 @@
+{
+  "name": "Ruiheng Zheng (郑睿恒)",
+  "shortName": "Ruiheng Zheng",
+  "siteTitle": "Ruiheng Zheng | Pretraining Optimization",
+  "description": "Ruiheng Zheng, a fourth-year undergraduate in Computational Mathematics at Peking University, interested in the theory of pretraining optimization.",
+  "nav": {
+    "publications": "Publication",
+    "projects": "Projects"
+  },
+  "ui": {
+    "language": "Language",
+    "skip": "Skip to main content",
+    "primaryNav": "Primary navigation",
+    "mobileNav": "Mobile navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "toggleMenu": "Toggle menu",
+    "dark": "Dark mode",
+    "light": "Light mode",
+    "switchDark": "Switch to dark mode",
+    "switchLight": "Switch to light mode",
+    "backTop": "Back to top",
+    "home": "Home",
+    "copyright": "All rights reserved.",
+    "newTab": "opens in a new tab"
+  },
+  "hero": {
+    "role": "Fourth-year undergraduate",
+    "age": "19 years old",
+    "gender": "Male",
+    "field": "Computational Mathematics",
+    "school": "School of Mathematical Sciences",
+    "university": "Peking University",
+    "opening": "I’m Ruiheng Zheng. I entered university early, during my first year of high school.",
+    "research": "I am interested in the theory of pretraining optimization. Through mathematics and scientific inquiry, I hope to understand scaling laws and optimization dynamics in pretraining, and develop principled approaches to hyperparameter and optimizer design.",
+    "advisorPrefix": "Since 2025, I have been conducting research with",
+    "advisor": "Lei Wu",
+    "advisorSuffix": ".",
+    "motto": "Young I may be, yet I dare to explore.",
+    "email": "Email",
+    "avatarAlt": "Illustrated avatar of Ruiheng Zheng",
+    "interests": [
+      "Scaling Laws",
+      "Optimization Dynamics",
+      "Hyperparameter Design",
+      "Optimizer Design"
+    ],
+    "internPrefix": " I’m currently interning at ",
+    "internSuffix": ".",
+    "availability": "Open to research conversations"
+  },
+  "about": {
+    "education": "Education",
+    "undergraduate": "Undergraduate · Computational Mathematics",
+    "undergraduatePeriod": "Sep 2023 – Jun 2027 (expected)",
+    "phd": "PhD.",
+    "phdPeriod": "Sep 2027 (expected) –",
+    "background": "Academic background",
+    "talent": "Mathematics Talent Class",
+    "talentDescription": "A selective program for advanced mathematical training.",
+    "honors": "Honors",
+    "award": "Gold Medal · 38th Chinese Mathematical Olympiad (CMO)",
+    "awardDate": "Dec 2022",
+    "internship": "Internship",
+    "internRole": "Intern",
+    "internOrg": "Ant Ling",
+    "internPeriod": "Aug 2026 – present",
+    "internDescription": "Conducting research on optimization."
+  },
+  "publications": {
+    "title": "Publication",
+    "paperLink": "arXiv",
+    "randomNote": "Equal contribution; randomly ordered.",
+    "empty": "Publications will appear here."
+  },
+  "projects": {
+    "title": "Projects",
+    "intro": "Two research projects on pretraining dynamics and learning rate schedules.",
+    "viewAll": "All projects",
+    "details": "Project page",
+    "active": "Active",
+    "past": "Past",
+    "currentPeriod": "2025 – present",
+    "placeholder": "Further details will be added here in a future update.",
+    "paperLink": "Read the paper on arXiv",
+    "back": "Back to projects",
+    "empty": "Project details will appear here.",
+    "titles": {
+      "effective-learning-rate": "Effective learning rate & pretraining dynamics",
+      "learning-rate-schedules": "When should the learning rate decay?"
+    }
+  }
+}

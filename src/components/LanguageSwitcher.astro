@@ -1,0 +1,24 @@
+---
+import { languages, languageNames, localizedPath, type Language } from "../lib/i18n";
+interface Props { language: Language; label: string; }
+const { language, label } = Astro.props;
+---
+<label class="language-picker ml-auto inline-flex shrink-0 items-center gap-1.5 lg:ml-0">
+  <span class="i-mdi:translate hidden text-sm text-accent-700 dark:text-accent-300 sm:block" aria-hidden="true"></span>
+  <span class="sr-only">{label}</span>
+  <select data-language-switch aria-label={label} class="glass-control min-h-10 cursor-pointer rounded-lg border px-2 py-1.5 text-sm text-ink-800 dark:text-paper-100">
+    {languages.map((code) => <option value={localizedPath(code, Astro.url.pathname)} selected={language === code} lang={code}>{languageNames[code]}</option>)}
+  </select>
+</label>
+<script>
+  function bindLanguages() {
+    document.querySelectorAll<HTMLSelectElement>("[data-language-switch]").forEach((select) => {
+      if (select.dataset.bound) return;
+      select.dataset.bound = "true";
+      select.addEventListener("change", () => {
+        window.location.assign(select.value + window.location.search + window.location.hash);
+      });
+    });
+  }
+  document.addEventListener("astro:page-load", bindLanguages);
+</script>

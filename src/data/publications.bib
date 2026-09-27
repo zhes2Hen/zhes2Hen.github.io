@@ -1,37 +1,36 @@
-@inproceedings{latticewell2024lantern,
-  title = {Lantern Atlas: Mapping Participation in Synthetic Learning Commons},
-  author = {Latticewell, Mira},
-  booktitle = {Proceedings of the Fictional Commons Computing Symposium},
-  year = {2024},
-  abstract = {This entirely fictional study presents a synthetic map of participation patterns in an invented learning commons. It exists only to demonstrate publication metadata and citation interactions.},
-  public = {yes},
-  keywords = {synthetic communities, demo data, fictional research}
-}
-@inproceedings{latticewell2023gentlesignals,
-  title = {Designing Gentle Signals for Imaginary Learning Communities Across Simulated Platforms},
-  author = {Latticewell, Mira},
-  booktitle = {Proceedings of the Imaginary Learning Systems Forum},
-  year = {2023},
-  abstract = {This fictional paper explores how gentle interface signals might support an invented learning community distributed across simulated platforms. No people, institutions, or study results are real.},
-  public = {yes},
-  keywords = {gentle interfaces, simulated platforms, fictional research}
+% Metadata checked against the linked arXiv records on 2026-09-25.
+% All entries appear under Publication; venue records retain their actual status.
+% Abstracts reproduce the current arXiv abs pages, with math rendered as Unicode.
+% ELR v1; COLT v3. randomized identifies only the equal-contribution group.
+
+@misc{liu2026effective,
+  title = {Effective Learning Rate Governs Loss Dynamics in Language Model Pretraining},
+  author = {Liu, Zihan and Zheng, Ruiheng and Zhang, Shaobo and Tian, Changxin and Chen, Kunlong and Zhang, Zhiqiang and Wu, Lei},
+  year = {2026},
+  journal = {arXiv},
+  eprint = {2608.24814},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2608.24814},
+  doi = {10.48550/arXiv.2608.24814},
+  abstract = {We uncover ELR collapse in language model pretraining: learning rate (LR) and parameter norm govern loss dynamics primarily through their ratio, the effective learning rate (ELR). When ELR is matched across runs, their loss trajectories collapse throughout training despite substantially different LRs and parameter norms. Across optimizers, architectures, datasets, and model scales, mean collapse errors are typically a few × 10⁻³, below the seed-to-seed variation measured in a representative configuration. Systematic ablations identify normalization design and the timescale of LR-norm variation as key determinants of collapse precision. Controlled interventions further show that weight decay and Hyperball shape loss dynamics primarily through the ELR schedules they induce. Replacing LR with ELR enables a fitted functional scaling law (FSL) to transfer across norm-control methods. The resulting ELR-based FSL also explains delayed acceleration, a recurring effect of norm control. Together, these results establish ELR as a common coordinate linking LR scheduling, norm control, and loss dynamics.},
+  keywords = {LLM pretraining, effective learning rate, weight decay},
+  randomized = {Liu, Zihan and Zheng, Ruiheng},
+  public = {yes}
 }
 
-@article{latticewell2023constellations,
-  title = {Tracing Synthetic Learners Across Simulated Platforms},
-  author = {Latticewell, Mira},
-  journal = {Journal of Imaginary Learning Systems},
-  year = {2023},
-  abstract = {This fictional working paper compares generated activity traces across simulated platforms and proposes a privacy-aware linking exercise for demonstration purposes.},
-  public = {wp},
-  keywords = {synthetic learners, simulated platforms, demo methods}
-}
-
-@inproceedings{latticewell2022echoindex,
-  title = {Citation Paths Through a Fictional Multilingual Archive},
-  author = {Latticewell, Mira},
-  year = {2022},
-  abstract = {This fictional work in progress uses a synthetic archive to demonstrate how multilingual citation paths might be represented without referring to real authors or publications.},
-  public = {wip},
-  keywords = {fictional archive, multilingual citations, synthetic data}
+@inproceedings{li2026optimal,
+  title = {Optimal Learning Rate Schedules under Functional Scaling Laws: Power Decay and Warmup-Stable-Decay},
+  author = {Li, Binghui and Wang, Zilin and Chen, Fengling and Zhao, Shiyang and Zheng, Ruiheng and Wu, Lei},
+  year = {2026},
+  booktitle = {Conference on Learning Theory (COLT)},
+  note = {Accepted at COLT 2026; arXiv version 3},
+  eprint = {2602.06797},
+  archivePrefix = {arXiv},
+  primaryClass = {stat.ML},
+  url = {https://arxiv.org/abs/2602.06797},
+  doi = {10.48550/arXiv.2602.06797},
+  abstract = {We study optimal learning rate (LR) schedules under the functional scaling law (FSL) framework (Li et al., 2025), which decomposes training dynamics into signal learning and noise forgetting. In power-law kernel regression, these two components are governed by a source exponent s > 0 and a capacity exponent q > 1, respectively, with smaller s corresponding to harder tasks. For a fixed training horizon N, we characterize the schedules that minimize the final-step loss under a stability constraint and reveal a sharp phase transition. In the easy-task regime s > 1 − 1/q, the optimal schedule follows power decay from the beginning of training; in the hard-task regime s < 1 − 1/q, it becomes warmup-stable-decay (WSD)-like (Hu et al., 2024), staying at the largest admissible LR for most of training before a final decay. In both regimes, the decay exponent is 2q − 1: task difficulty determines when to decay, while model capacity determines how to decay. Beyond the exact optimum, we study fractional schedules, whose shape is defined over relative training progress. We show that precise tuning of the decay shape is often unnecessary: a broad class of profiles attains the optimal convergence rate, while overly slow terminal decay leads to schedule-induced capacity saturation. Finally, for one-pass SGD in kernel regression, FSL-motivated power-decay schedules achieve optimal last-iterate rates. Experiments support the theoretical predictions and the task-dependent transition between early and delayed decay.},
+  keywords = {functional scaling laws, learning rate schedules, WSD},
+  public = {yes}
 }

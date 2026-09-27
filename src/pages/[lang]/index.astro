@@ -1,0 +1,110 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PublicationList from "../../components/PublicationList.astro";
+import ProjectCards from "../../components/ProjectCards.astro";
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import { languages, getContent, type Language } from "../../lib/i18n";
+import { profile } from "../../data/profile";
+import { getAllPapers } from "../../lib/papers";
+export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
+const language = Astro.params.lang as Language;
+const t = getContent(language);
+const nameBoundary = t.name.indexOf(" (");
+const primaryName = t.name.slice(0, nameBoundary);
+const secondaryName = t.name.slice(nameBoundary + 1);
+const papers = getAllPapers();
+const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort((a,b) => a.data.order - b.data.order);
+---
+<Layout>
+  <div class="space-y-12 pb-6 sm:space-y-16">
+    <section id="profile" aria-labelledby="profile-name" class="border-b border-paper-300/90 pb-10 pt-5 dark:border-ink-700 sm:pt-8">
+      <div class="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_11rem] lg:gap-12">
+        <div class="min-w-0">
+          <h1 id="profile-name" class="font-heading text-[clamp(2rem,4.6vw,3.6rem)] font-semibold leading-tight tracking-tight text-ink-950 dark:text-paper-50"><span class="inline-block">{primaryName}</span>{" "}<span class="inline-block">{secondaryName}</span></h1>
+          <p class="mt-4 text-base leading-7 text-ink-600 dark:text-paper-300">{t.hero.role} · {t.hero.field}</p>
+          <p class="text-base leading-7">
+            <a class="profile-link" href={profile.schoolUrl} target="_blank" rel="noopener noreferrer">{t.hero.school}</a>
+            <span aria-hidden="true"> · </span>
+            <a class="profile-link" href={profile.universityUrl} target="_blank" rel="noopener noreferrer">{t.hero.university}</a>
+          </p>
+          <p class="mt-3 text-sm text-ink-500 dark:text-paper-400">{t.hero.age} · {t.hero.gender}</p>
+        </div>
+        <aside class="row-start-2 flex items-center gap-5 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block">
+          <div class="w-24 shrink-0 overflow-hidden rounded-full border border-paper-300 bg-white/70 p-1.5 dark:border-ink-700 dark:bg-ink-900 lg:w-full">
+            <Image src="/profile.jpg" alt={t.hero.avatarAlt} width={360} height={360} layout="constrained" priority class="aspect-square h-auto w-full rounded-full object-cover" />
+          </div>
+        </aside>
+        <div class="space-y-4 text-[1.0625rem] leading-8 text-ink-700 dark:text-paper-300 lg:col-start-1 lg:row-start-2">
+          <p>{t.hero.opening}{t.hero.internPrefix}<a class="profile-link" href={profile.internshipUrl[language]} target="_blank" rel="noopener noreferrer">{t.about.internOrg}</a>{t.hero.internSuffix}</p>
+          <p>{t.hero.research}</p>
+          <p>{t.hero.advisorPrefix} <a class="profile-link" href={profile.advisorUrl} target="_blank" rel="noopener noreferrer">{t.hero.advisor}</a>{t.hero.advisorSuffix}</p>
+          <div class="flex flex-wrap gap-2 pt-1">{t.hero.interests.map((interest) => <span class="meta-chip text-xs">{interest}</span>)}</div>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
+            <a class="action-link text-sm" href={`mailto:${profile.email}`}><span class="i-mdi:email-outline" aria-hidden="true"></span>{profile.email}</a>
+            <a class="action-link text-sm" href={profile.github} target="_blank" rel="noopener noreferrer"><span class="i-mdi:github" aria-hidden="true"></span>GitHub</a>
+            <span data-research-availability class="inline-flex items-center gap-2 text-xs text-accent-800 dark:text-accent-200 sm:ml-auto"><span class="h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" aria-hidden="true"></span>{t.hero.availability}</span>
+          </div>
+        </div>
+      </div>
+      <blockquote class="personal-motto mt-8 border-l-2 border-accent-300 py-1 pl-5 text-2xl leading-relaxed text-accent-800 dark:border-accent-700 dark:text-accent-200">{t.hero.motto}</blockquote>
+    </section>
+
+    <section id="education" aria-labelledby="education-heading" class="space-y-7">
+      <h2 id="education-heading" class="section-heading">{t.about.education}</h2>
+      <div>
+        <div class="grid gap-5 md:grid-cols-2">
+          <article data-education="undergraduate" class="surface-card p-5 sm:p-6">
+            <p class="font-mono text-xs leading-6 text-ink-500 dark:text-paper-400">{t.about.undergraduatePeriod}</p>
+            <h3 class="mt-3 font-heading text-xl font-semibold">{t.about.undergraduate}</h3>
+            <p class="mt-3 text-sm leading-7"><a class="profile-link" href={profile.universityUrl} target="_blank" rel="noopener noreferrer">{t.hero.university}</a><br /><a class="profile-link" href={profile.schoolUrl} target="_blank" rel="noopener noreferrer">{t.hero.school}</a></p>
+          </article>
+          <article data-education="phd" class="surface-card p-5 sm:p-6">
+            <p class="font-mono text-xs leading-6 text-ink-500 dark:text-paper-400">{t.about.phdPeriod}</p>
+            <h3 class="mt-3 font-heading text-xl font-semibold">{t.about.phd}</h3>
+            <p class="mt-3 text-sm leading-7"><a class="profile-link" href={profile.universityUrl} target="_blank" rel="noopener noreferrer">{t.hero.university}</a></p>
+          </article>
+        </div>
+      </div>
+      <div class="grid gap-7 md:grid-cols-2">
+        <div data-academic-background>
+          <h3 class="font-heading text-xl font-semibold">{t.about.background}</h3>
+          <p class="mt-3 text-sm leading-7">
+            {language !== "en" && <><a class="profile-link" href={profile.schoolUrl} target="_blank" rel="noopener noreferrer">{t.hero.university}{t.hero.school}</a> · </>}{t.about.talent}
+          </p>
+          {t.about.talentDescription && <p class="mt-1 text-sm leading-6 text-ink-500 dark:text-paper-400">{t.about.talentDescription}</p>}
+        </div>
+        <div data-honors>
+          <h3 class="font-heading text-xl font-semibold">{t.about.honors}</h3>
+          <p class="mt-3 text-sm leading-7">{t.about.award}</p>
+          <p class="mt-1 font-mono text-xs text-ink-500 dark:text-paper-400">{t.about.awardDate}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="internship" aria-labelledby="internship-heading">
+      <h2 id="internship-heading" class="section-heading mb-5">{t.about.internship}</h2>
+      <div class="grid gap-5 md:grid-cols-2">
+        <article data-internship class="surface-card p-5 sm:p-6">
+          <p class="font-mono text-xs leading-6 text-ink-500 dark:text-paper-400">{t.about.internPeriod}</p>
+          <h3 class="mt-3 font-heading text-xl font-semibold"><a class="profile-link" href={profile.internshipUrl[language]} target="_blank" rel="noopener noreferrer">{t.about.internOrg}</a></h3>
+          <p class="mt-3 text-sm leading-7">{t.about.internRole}</p>
+          <p class="mt-1 text-sm leading-7 text-ink-600 dark:text-paper-300">{t.about.internDescription}</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications" aria-labelledby="publications-heading">
+      <h2 id="publications-heading" lang="en" class="section-heading mb-5">Publication</h2>
+      {papers.length ? <PublicationList papers={papers} language={language} /> : <p data-empty-publications>{t.publications.empty}</p>}
+    </section>
+
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="mb-5 flex items-end justify-between gap-4">
+        <h2 id="projects-heading" class="section-heading">{t.projects.title}</h2>
+        <a class="action-link text-sm" href={`/${language}/projects/`}>{t.projects.viewAll}<span class="i-mdi:arrow-right" aria-hidden="true"></span></a>
+      </div>
+      {projects.length ? <ProjectCards projects={projects.slice(0,2)} language={language} /> : <p>{t.projects.empty}</p>}
+    </section>
+  </div>
+</Layout>

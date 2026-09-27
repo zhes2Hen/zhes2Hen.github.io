@@ -1,0 +1,2 @@
+# Keep Node script hashbangs compatible with the test loader on Windows.
+scripts/*.mjs text eol=lf

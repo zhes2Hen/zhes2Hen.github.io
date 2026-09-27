@@ -1,0 +1,17 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import ProjectCards from "../../../components/ProjectCards.astro";
+import { getCollection } from "astro:content";
+import { languages, getContent, type Language } from "../../../lib/i18n";
+export function getStaticPaths() { return languages.map((lang) => ({ params: { lang } })); }
+const language = Astro.params.lang as Language;
+const t = getContent(language);
+const projects = (await getCollection("projects", ({ data }) => !data.draft)).sort((a,b) => a.data.order - b.data.order);
+---
+<Layout title={t.projects.title} description={t.projects.intro} schemaType="CollectionPage">
+  <header class="space-y-4 pb-5 pt-6">
+    <h1 class="page-title">{t.projects.title}</h1>
+    <p class="body-copy">{t.projects.intro}</p>
+  </header>
+  {projects.length ? <ProjectCards projects={projects} language={language} /> : <p data-empty-projects>{t.projects.empty}</p>}
+</Layout>

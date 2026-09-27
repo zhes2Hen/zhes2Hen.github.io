@@ -1,0 +1,22 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { languages, getContent, projectTitle, type Language } from "../../../lib/i18n";
+export async function getStaticPaths() {
+  const projects = await getCollection("projects", ({ data }) => !data.draft);
+  return languages.flatMap((lang) => projects.map((project) => ({ params: { lang, slug: project.id }, props: { project } })));
+}
+export interface Props { project: CollectionEntry<"projects">; }
+const { project } = Astro.props;
+const language = Astro.params.lang as Language;
+const t = getContent(language);
+const title = projectTitle(project.id, project.data.title, language);
+---
+<Layout title={title} description={t.projects.placeholder}>
+  <article class="space-y-6 py-6">
+    <a class="action-link text-sm" href={`/${language}/projects/`}><span class="i-mdi:arrow-left" aria-hidden="true"></span>{t.projects.back}</a>
+    <h1 class="page-title max-w-4xl">{title}</h1>
+    <p class="body-copy">{t.projects.placeholder}</p>
+    {project.data.links.map((link) => <p><a class="action-link" href={link.href} target="_blank" rel="noopener noreferrer">{t.projects.paperLink}<span class="i-mdi:open-in-new" aria-hidden="true"></span></a></p>)}
+  </article>
+</Layout>

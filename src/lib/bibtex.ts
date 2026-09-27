@@ -15,6 +15,8 @@ export interface BibEntry {
 	year?: number;
 	venue?: string;
 	url?: string;
+	pdf?: string;
+	randomizedAuthors?: string[];
 	doi?: string;
 	volume?: string;
 	number?: string;
@@ -260,6 +262,8 @@ export function parseBibtex(raw: string): BibEntry[] {
 			year,
 			venue: text('journal') ?? text('booktitle'),
 			url: text('url'),
+			pdf: text('pdf'),
+			randomizedAuthors: fields.randomized ? splitOutsideBraces(fields.randomized, /\s+and\s+/).map(nameParts).map(displayAuthor) : [],
 			doi: text('doi'),
 			volume: text('volume'),
 			number: text('number'),

@@ -37,10 +37,12 @@ export function updateThemeToggleLabels(root: ParentNode, mode: ThemeMode) {
 	const visibleLabel = `${nextMode === "dark" ? "Dark" : "Light"} mode`;
 
 	root.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((button) => {
-		button.setAttribute("aria-label", label);
-		button.setAttribute("title", label);
+		const translatedLabel = button.getAttribute?.(`data-label-${nextMode}`) ?? label;
+		const translatedText = button.getAttribute?.(`data-text-${nextMode}`) ?? visibleLabel;
+		button.setAttribute("aria-label", translatedLabel);
+		button.setAttribute("title", translatedLabel);
 		button.querySelectorAll<HTMLElement>("[data-theme-label]").forEach((text) => {
-			text.textContent = visibleLabel;
+			text.textContent = translatedText;
 		});
 	});
 }
@@ -95,7 +97,8 @@ export function setupMobileMenu(signal: AbortSignal) {
 	if (!menuBtn || !menu || !iconMenu || !iconClose) return;
 
 	const updateMenuButtonLabel = (isOpen: boolean) => {
-		const label = isOpen ? "Close navigation menu" : "Open navigation menu";
+		const label = menuBtn.getAttribute(isOpen ? "data-label-close" : "data-label-open") ??
+			(isOpen ? "Close navigation menu" : "Open navigation menu");
 		menuBtn.setAttribute("aria-label", label);
 		menuBtn.setAttribute("title", label);
 	};
@@ -173,6 +176,9 @@ export function setupMobileMenu(signal: AbortSignal) {
 	);
 
 	updateMenuButtonLabel(false);
+	menu.addEventListener("click", (event) => {
+		if (event.target instanceof Element && event.target.closest("a")) closeMenu();
+	}, { signal });
 }
 
 function setupBackToTop(signal: AbortSignal) {

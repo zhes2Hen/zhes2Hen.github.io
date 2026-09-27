@@ -12,7 +12,23 @@ import {
   type PageSchemaType,
   type SeoBreadcrumb,
 } from "../lib/seo";
-import siteConfig from "../side.config";
+import baseConfig from "../side.config";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
+import { languages, getLanguage, getContent, locales, localizedPath, navigation } from "../lib/i18n";
+
+const language = getLanguage(Astro.url.pathname);
+const copy = getContent(language);
+const siteConfig = {
+  ...baseConfig,
+  author: copy.shortName,
+  title: copy.siteTitle,
+  description: copy.description,
+  language,
+  locale: locales[language],
+  navLinks: navigation(language),
+  hero: { ...baseConfig.hero, profileAlt: copy.hero.avatarAlt },
+  ogImageAlt: copy.hero.avatarAlt,
+};
 
 export interface Props {
   contentSource?: string;
@@ -30,7 +46,7 @@ export interface Props {
 }
 
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
-const isHomePage = currentPath === "/";
+const isHomePage = currentPath === `/${language}`;
 const {
   contentSource,
   title,
@@ -71,9 +87,9 @@ const siteTitle = siteConfig.author || siteConfig.title;
 const navLinks = siteConfig.navLinks;
 const footerLinks = siteConfig.footer.showProfileLinks ? siteConfig.socialLinks : [];
 const footerOwner = siteConfig.footer.showAuthor ? `${siteConfig.author}. ` : "";
-const footerCopyright = `${currentYear} ${footerOwner}${siteConfig.footer.copyright}`;
+const footerCopyright = `${currentYear} ${footerOwner}${copy.ui.copyright}`;
 
-const siteRootUrl = buildCanonicalUrl("/", siteConfig.siteUrl);
+const siteRootUrl = buildCanonicalUrl(`/${language}/`, siteConfig.siteUrl);
 const parentNavLink = [...navLinks]
   .sort((a, b) => b.href.length - a.href.length)
   .find((link) => {
@@ -83,7 +99,7 @@ const parentNavLink = [...navLinks]
 const breadcrumbs: SeoBreadcrumb[] = isHomePage
   ? []
   : [
-      { name: "Home", url: siteRootUrl },
+      { name: copy.ui.home, url: siteRootUrl },
       ...(parentNavLink
         ? [
             {
@@ -133,6 +149,8 @@ function isActiveNav(href: string): boolean {
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="generator" content={Astro.generator} />
+    {languages.map((code) => <link rel="alternate" hreflang={code} href={buildAbsoluteUrl(localizedPath(code, Astro.url.pathname), siteConfig.siteUrl)} />)}
+    <link rel="alternate" hreflang="x-default" href={buildAbsoluteUrl(localizedPath("en", Astro.url.pathname), siteConfig.siteUrl)} />
     {contentSource && <meta name="content-source" content={encodeURIComponent(contentSource)} />}
     <link
       rel="sitemap"
@@ -286,6 +304,18 @@ function isActiveNav(href: string): boolean {
 		--glass-shadow-panel: none;
 		--glass-shadow-control: none;
       }
+
+      .profile-link {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: #96bdc9;
+        text-underline-offset: 4px;
+      }
+      .profile-link:hover { color: #497d90; }
+      .personal-motto { font-family: "Crimson Pro", "STKaiti", "KaiTi", serif; font-style: italic; }
+      .personal-motto:lang(zh-CN), .personal-motto:lang(zh-TW) { font-style: normal; }
+      .language-picker select { max-width: 8.5rem; }
+      .language-picker option { background: #fbfaf6; color: #161918; }
 
       html {
         background: #fbfaf6;
@@ -656,34 +686,34 @@ function isActiveNav(href: string): boolean {
       href="#main-content"
       class="fixed left-4 top-0 z-[100] inline-flex min-h-11 -translate-y-full items-center rounded-lg bg-accent-800 px-4 py-2 text-sm font-bold text-white no-underline shadow-lg transition-transform focus:translate-y-3"
     >
-      Skip to main content
+      {copy.ui.skip}
     </a>
 
     <div class="mx-auto flex min-h-[100dvh] max-w-6xl flex-col px-4 sm:px-6 md:px-8">
       <header
         class="site-header liquid-glass-bar sticky top-0 z-40 -mx-4 mb-5 border-b px-4 sm:-mx-6 sm:px-6 md:-mx-8 md:px-8"
       >
-        <div class="relative flex min-h-16 items-center justify-between gap-4 py-1.5">
+        <div class="relative flex min-h-16 items-center justify-between gap-2 py-1.5 sm:gap-4">
           <a
             data-site-title
 	            class="group inline-flex min-h-11 min-w-0 items-center rounded-md text-ink-950 no-underline dark:text-paper-50"
-            href="/"
+            href={`/${language}/`}
           >
-            <span class="truncate font-heading text-2xl font-semibold tracking-[-0.015em]">
+            <span class="truncate font-heading text-xl font-semibold tracking-[-0.015em] sm:text-2xl">
               {siteTitle}
             </span>
           </a>
 
           <!-- Desktop navigation and actions -->
-	          <div class="desktop-nav-shell hidden lg:flex">
-            <nav aria-label="Primary navigation">
+	          <div class="desktop-nav-shell ml-auto hidden lg:flex">
+            <nav aria-label={copy.ui.primaryNav}>
 	              <ul class="m-0 flex list-none items-center gap-1 p-0">
                 {
                   navLinks.map((link) => (
                     <li>
                       <a
                         class:list={[
-	                          "desktop-nav-link inline-flex min-h-11 items-center px-2.5 text-sm font-bold no-underline transition-colors duration-150",
+	                          "desktop-nav-link inline-flex min-h-11 items-center px-3 text-base font-bold no-underline transition-colors duration-150",
                           isActiveNav(link.href)
 	                            ? "text-accent-900 dark:text-accent-100"
 	                            : "text-ink-600 hover:text-ink-950 dark:text-paper-400 dark:hover:text-paper-100",
@@ -702,8 +732,10 @@ function isActiveNav(href: string): boolean {
               type="button"
               data-theme-toggle
               class="glass-control theme-switch-button inline-flex shrink-0 cursor-pointer items-center justify-center text-ink-600 dark:text-paper-300"
-              aria-label="Switch to dark mode"
-              title="Switch to dark mode"
+              aria-label={copy.ui.switchDark}
+              data-label-dark={copy.ui.switchDark} data-label-light={copy.ui.switchLight}
+              data-text-dark={copy.ui.dark} data-text-light={copy.ui.light}
+              title={copy.ui.switchDark}
             >
               <span class="theme-switch-visual" aria-hidden="true">
                 <span class="theme-switch-thumb"></span>
@@ -713,16 +745,17 @@ function isActiveNav(href: string): boolean {
             </button>
           </div>
 
+          <LanguageSwitcher language={language} label={copy.ui.language} />
           <!-- Mobile menu button -->
 	          <button
             type="button"
             id="mobile-menu-toggle"
 	            class="icon-button z-50 lg:hidden"
-            aria-label="Open navigation menu"
+            aria-label={copy.ui.openMenu} data-label-open={copy.ui.openMenu} data-label-close={copy.ui.closeMenu}
             aria-controls="mobile-menu"
             aria-expanded="false"
           >
-            <span class="sr-only">Toggle menu</span>
+            <span class="sr-only">{copy.ui.toggleMenu}</span>
             <span
               id="icon-menu"
               class="i-ph-list-bold text-xl transition-transform duration-200"
@@ -739,7 +772,7 @@ function isActiveNav(href: string): boolean {
             hidden
             class="glass-popover invisible absolute inset-x-0 top-full z-40 mt-2 max-h-[calc(100dvh-5rem)] w-auto max-w-none origin-top scale-95 overflow-y-auto overscroll-contain rounded-xl p-2 opacity-0 transition-[opacity,transform,visibility] duration-200 sm:left-auto sm:w-64 sm:max-w-[calc(100vw-2rem)] sm:origin-top-right lg:hidden"
           >
-            <nav aria-label="Mobile navigation">
+            <nav aria-label={copy.ui.mobileNav}>
               <ul class="m-0 flex list-none flex-col gap-1 p-0">
                 {
                   navLinks.map((link) => (
@@ -766,10 +799,12 @@ function isActiveNav(href: string): boolean {
                 type="button"
                 data-theme-toggle
                 class="glass-control theme-menu-button flex min-h-11 w-full cursor-pointer items-center gap-2 text-left text-sm font-bold text-ink-700 transition-colors dark:text-paper-300"
-                aria-label="Switch to dark mode"
-                title="Switch to dark mode"
+                aria-label={copy.ui.switchDark}
+              data-label-dark={copy.ui.switchDark} data-label-light={copy.ui.switchLight}
+              data-text-dark={copy.ui.dark} data-text-light={copy.ui.light}
+                title={copy.ui.switchDark}
               >
-                <span data-theme-label class="whitespace-nowrap">Dark mode</span>
+                <span data-theme-label class="whitespace-nowrap">{copy.ui.dark}</span>
                 <span class="theme-switch-visual" aria-hidden="true">
                   <span class="theme-switch-thumb"></span>
                   <span class="theme-switch-icon theme-switch-icon-sun i-ph-sun"></span>
@@ -825,8 +860,8 @@ function isActiveNav(href: string): boolean {
         id="back-to-top"
 	        tabindex="-1"
         class="icon-button pointer-events-none translate-y-4 opacity-0 duration-300 data-[visible=true]:pointer-events-auto data-[visible=true]:translate-y-0 data-[visible=true]:opacity-100"
-        aria-label="Back to top"
-        title="Back to top"
+        aria-label={copy.ui.backTop}
+        title={copy.ui.backTop}
       >
         <span class="i-ph-arrow-up-bold text-lg" aria-hidden="true"></span>
       </button>

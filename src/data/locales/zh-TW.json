@@ -1,0 +1,93 @@
+{
+  "name": "郑睿恒 (Ruiheng Zheng)",
+  "shortName": "郑睿恒",
+  "siteTitle": "郑睿恒 | 預訓練優化理論",
+  "description": "郑睿恒，北京大學計算數學方向本科四年級學生，關注預訓練優化理論、Scaling Law、優化動態、超參數與優化器設計。",
+  "nav": {
+    "publications": "Publication",
+    "projects": "專案"
+  },
+  "ui": {
+    "language": "語言",
+    "skip": "跳至正文",
+    "primaryNav": "主導覽",
+    "mobileNav": "行動版導覽",
+    "openMenu": "展開導覽選單",
+    "closeMenu": "收起導覽選單",
+    "toggleMenu": "切換選單",
+    "dark": "深色模式",
+    "light": "淺色模式",
+    "switchDark": "切換至深色模式",
+    "switchLight": "切換至淺色模式",
+    "backTop": "返回頂部",
+    "home": "主頁",
+    "copyright": "保留所有權利。",
+    "newTab": "在新分頁開啟"
+  },
+  "hero": {
+    "role": "本科四年級",
+    "age": "19 歲",
+    "gender": "男",
+    "field": "計算數學",
+    "school": "數學科學學院",
+    "university": "北京大學",
+    "opening": "我是郑睿恒，於高一提前進入大學學習。",
+    "research": "我關心預訓練優化理論，希望用數學與科學的方法研究 Scaling Law、預訓練過程中的優化動態、超參數設計與優化器設計。",
+    "advisorPrefix": "自 2025 年起，我在",
+    "advisor": "吳磊",
+    "advisorSuffix": "老師指導下開展研究。",
+    "motto": "我承認我很年輕，但我勇於探索。",
+    "email": "電子郵件",
+    "avatarAlt": "郑睿恒的插畫頭像",
+    "interests": [
+      "Scaling Law",
+      "優化動態",
+      "超參數設計",
+      "優化器設計"
+    ],
+    "internPrefix": "目前在",
+    "internSuffix": "實習。",
+    "availability": "歡迎交流研究想法"
+  },
+  "about": {
+    "education": "教育經歷",
+    "undergraduate": "本科 · 計算數學",
+    "undergraduatePeriod": "2023 年 9 月 – 2027 年 6 月（預計）",
+    "phd": "博士",
+    "phdPeriod": "2027 年 9 月（預計）–",
+    "background": "學術背景",
+    "talent": "數學英才班",
+    "talentDescription": "",
+    "honors": "榮譽",
+    "award": "第 38 屆全國中學生數學奧林匹克競賽（CMO）金牌",
+    "awardDate": "2022 年 12 月",
+    "internship": "實習經歷",
+    "internRole": "實習生",
+    "internOrg": "螞蟻百靈",
+    "internPeriod": "2026 年 8 月 – 至今",
+    "internDescription": "進行優化相關研究。"
+  },
+  "publications": {
+    "title": "Publication",
+    "paperLink": "arXiv 論文",
+    "randomNote": "同等貢獻；組內隨機排序。",
+    "empty": "論文將在此展示。"
+  },
+  "projects": {
+    "title": "專案",
+    "intro": "關於預訓練動態與學習率調度的兩項研究。",
+    "viewAll": "全部專案",
+    "details": "專案頁面",
+    "active": "進行中",
+    "past": "已完成",
+    "currentPeriod": "2025 年 – 至今",
+    "placeholder": "未來會在這裡補充完整的專案說明。",
+    "paperLink": "在 arXiv 閱讀論文",
+    "back": "返回專案列表",
+    "empty": "專案說明將在此展示。",
+    "titles": {
+      "effective-learning-rate": "有效學習率與預訓練動態",
+      "learning-rate-schedules": "學習率應該何時衰減？"
+    }
+  }
+}

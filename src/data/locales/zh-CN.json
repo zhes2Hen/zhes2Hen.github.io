@@ -1,0 +1,93 @@
+{
+  "name": "郑睿恒 (Ruiheng Zheng)",
+  "shortName": "郑睿恒",
+  "siteTitle": "郑睿恒 | 预训练优化理论",
+  "description": "郑睿恒，北京大学计算数学方向本科大四学生，关注预训练优化理论、Scaling Law、优化动态、超参数与优化器设计。",
+  "nav": {
+    "publications": "Publication",
+    "projects": "项目"
+  },
+  "ui": {
+    "language": "语言",
+    "skip": "跳转到正文",
+    "primaryNav": "主导航",
+    "mobileNav": "移动导航",
+    "openMenu": "展开导航菜单",
+    "closeMenu": "收起导航菜单",
+    "toggleMenu": "切换菜单",
+    "dark": "深色模式",
+    "light": "浅色模式",
+    "switchDark": "切换到深色模式",
+    "switchLight": "切换到浅色模式",
+    "backTop": "返回顶部",
+    "home": "主页",
+    "copyright": "保留所有权利。",
+    "newTab": "在新标签页打开"
+  },
+  "hero": {
+    "role": "本科大四",
+    "age": "19 岁",
+    "gender": "男",
+    "field": "计算数学",
+    "school": "数学科学学院",
+    "university": "北京大学",
+    "opening": "我是郑睿恒，于高一提前进入大学学习。",
+    "research": "我关心预训练优化理论，希望用数学与科学的方法研究 Scaling Law、预训练过程中的优化动态、超参数设计与优化器设计。",
+    "advisorPrefix": "自 2025 年起，我在",
+    "advisor": "吴磊",
+    "advisorSuffix": "老师指导下开展研究。",
+    "motto": "我承认我很年轻，但我勇于探索。",
+    "email": "邮箱",
+    "avatarAlt": "郑睿恒的插画头像",
+    "interests": [
+      "Scaling Law",
+      "优化动态",
+      "超参数设计",
+      "优化器设计"
+    ],
+    "internPrefix": "目前在",
+    "internSuffix": "实习。",
+    "availability": "欢迎交流研究想法"
+  },
+  "about": {
+    "education": "教育经历",
+    "undergraduate": "本科 · 计算数学",
+    "undergraduatePeriod": "2023 年 9 月 – 2027 年 6 月（预计）",
+    "phd": "博士",
+    "phdPeriod": "2027 年 9 月（预计）–",
+    "background": "学术背景",
+    "talent": "数学英才班",
+    "talentDescription": "",
+    "honors": "荣誉",
+    "award": "第 38 届全国中学生数学奥林匹克竞赛（CMO）金牌",
+    "awardDate": "2022 年 12 月",
+    "internship": "实习经历",
+    "internRole": "实习生",
+    "internOrg": "蚂蚁百灵",
+    "internPeriod": "2026 年 8 月 – 至今",
+    "internDescription": "进行优化相关研究。"
+  },
+  "publications": {
+    "title": "Publication",
+    "paperLink": "arXiv 论文",
+    "randomNote": "同等贡献；组内随机排序。",
+    "empty": "论文将在此展示。"
+  },
+  "projects": {
+    "title": "项目",
+    "intro": "关于预训练动态与学习率调度的两项研究。",
+    "viewAll": "全部项目",
+    "details": "项目页面",
+    "active": "进行中",
+    "past": "已完成",
+    "currentPeriod": "2025 年 – 至今",
+    "placeholder": "未来会在这里补充完整的项目说明。",
+    "paperLink": "在 arXiv 阅读论文",
+    "back": "返回项目列表",
+    "empty": "项目说明将在此展示。",
+    "titles": {
+      "effective-learning-rate": "有效学习率与预训练动态",
+      "learning-rate-schedules": "学习率应该何时衰减？"
+    }
+  }
+}

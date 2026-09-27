@@ -11,5 +11,7 @@ export function getFeaturedPapers(
 	limit = 3,
 	papers: BibEntry[] = papersCache,
 ): BibEntry[] {
-	return papers.filter((paper) => paper.category === 'Publication').slice(0, limit);
+	return papers.filter((paper) =>
+		paper.category === 'Publication' || paper.category === 'Working Paper'
+	).slice(0, limit);
 }

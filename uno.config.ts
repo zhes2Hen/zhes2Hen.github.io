@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import {
 	defineConfig,
 	presetIcons,
@@ -9,13 +8,8 @@ import {
 import siteConfig from './src/side.config';
 
 // Dynamic icon names from editable data need to be available to UnoCSS at build time.
-const aboutIcons =
-	readFileSync(new URL('./src/data/about.yml', import.meta.url), 'utf8').match(
-		/\bi-[\w:-]+/g,
-	) ?? [];
 const iconSafelist = [
 	...siteConfig.socialLinks.map((link) => link.icon),
-	...aboutIcons,
 ].filter((icon): icon is string => Boolean(icon && icon.startsWith('i-')));
 
 iconSafelist.push(
